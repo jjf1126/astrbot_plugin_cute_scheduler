@@ -1,0 +1,5 @@
+name: astrbot_plugin_cute_scheduler
+author: AstrBotDev
+description: 一个清新可爱风格的全年日程管理插件。支持Web端可视化操作（24小时制、格子合并拆分）、中国法定节假日自动识别、工作日模板同步及AI自主调度功能。
+version: 1.0.0
+repo: https://github.com/AstrBotDevs/astrbot_plugin_cute_scheduler

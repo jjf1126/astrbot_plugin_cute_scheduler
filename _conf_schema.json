@@ -1,0 +1,93 @@
+{
+    "host": {
+        "description": "Web 服务监听地址",
+        "type": "string",
+        "hint": "设置为 0.0.0.0 允许外部网络访问，设置为 127.0.0.1 仅允许本地访问。",
+        "default": "0.0.0.0"
+    },
+    "port": {
+        "description": "Web 服务端口号",
+        "type": "int",
+        "hint": "日程管理界面的访问端口。若在云服务器部署，请确保安全组已开放此端口。",
+        "default": 11451,
+        "obvious_hint": true
+    },
+    "external_url": {
+        "description": "外部访问基准 URL",
+        "type": "string",
+        "hint": "用于生成 /schedule 命令返回的链接。如果你使用了内网穿透或反向代理，请填写完整的地址（如 http://yourdomain.com:11451），留空则自动使用当前 IP。",
+        "default": ""
+    },
+    "web_auth_token": {
+        "description": "Web 访问授权码",
+        "type": "string",
+        "hint": "为你的日程表设置一个简单的访问密码，防止他人随意修改。留空则不启用验证。",
+        "default": ""
+    },
+    "cute_mode": {
+        "description": "开启清新可爱视觉主题",
+        "type": "bool",
+        "hint": "启用后 Web 界面将应用粉嫩可爱的配色与圆润的 UI 风格。关闭则使用简洁现代风格。",
+        "default": true
+    },
+    "default_bg_url": {
+        "description": "Web 端自定义背景图片",
+        "type": "string",
+        "hint": "输入背景图片的直链 URL。建议使用高分辨率且透明度适中的图片以保证文字清晰。",
+        "default": ""
+    },
+    "auto_sync_on_start": {
+        "description": "启动时自动同步法定节假日",
+        "type": "bool",
+        "hint": "每次插件启动时是否自动根据 chinesecalendar 库更新当年的中国法定节假日与调休数据。",
+        "default": true
+    },
+    "ai_scheduling_settings": {
+        "description": "AI 自主调度设置",
+        "type": "object",
+        "items": {
+            "enable_ai_modify": {
+                "description": "允许 AI 修改日程",
+                "type": "bool",
+                "hint": "是否允许大模型通过函数工具直接增删改你的日程表。",
+                "default": true
+            },
+            "ai_modify_limit_days": {
+                "description": "AI 修改范围限制（天）",
+                "type": "int",
+                "hint": "限制 AI 只能操作从今天起往后多少天内的日程，防止模型误操作过远的计划。",
+                "default": 30
+            },
+            "require_admin_for_ai": {
+                "description": "仅限管理员触发 AI 调度",
+                "type": "bool",
+                "hint": "开启后，只有管理员发送的指令才能触发 AI 修改日程，普通用户仅能查询。",
+                "default": true
+            }
+        }
+    },
+    "workday_template_raw": {
+        "description": "工作日日程模板 (JSON)",
+        "type": "string",
+        "editor_mode": true,
+        "editor_language": "json",
+        "hint": "这是工作日模板的原始数据。建议直接在 Web 界面进行可视化编辑，此处仅供备份或高级用户手动微调。",
+        "default": "{\"08:00\": \"起床/洗漱\", \"09:00\": \"开始工作\", \"12:00\": \"午休\", \"14:00\": \"下午工作\", \"18:00\": \"下班\", \"22:00\": \"休息准备\"}"
+    },
+    "holiday_region": {
+        "description": "节假日识别地区",
+        "type": "string",
+        "options": [
+            "CN",
+            "OFF"
+        ],
+        "hint": "目前仅支持中国大陆 (CN) 法定节假日识别。选择 OFF 则关闭自动识别，所有日期按普通周六日处理。",
+        "default": "CN"
+    },
+    "schedule_prompt": {
+        "type": "string",
+        "default": "以下是今天的日程安排：\n{schedule}",
+        "description": "插入日程表时的提示词",
+        "hint": "在每次对话和try_chat自动聊天时插入的提示词。使用 {schedule} 作为当天日程的具体内容占位符。"
+    }
+}
