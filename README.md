@@ -1,0 +1,1 @@
+# astrbot_plugin_cute_scheduler
